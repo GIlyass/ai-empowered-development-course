@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/kenryu42/claude-code-safety-net/main/assets/cc-safety-net.schema.json",
+  "version": 1,
+  "rules": [
+    {
+      "name": "block-git-add-all",
+      "command": "git",
+      "subcommand": "add",
+      "block_args": ["-A", "--all", "."],
+      "reason": "Prevent blanket staging. Use 'git add <specific-files>' instead."
+    },
+    {
+      "name": "block-npm-global",
+      "command": "npm",
+      "subcommand": "install",
+      "block_args": ["-g", "--global"],
+      "reason": "Prevent global package installs. Use npx or local install instead."
+    },
+    {
+      "name": "block-docker-prune",
+      "command": "docker",
+      "subcommand": "system",
+      "block_args": ["prune"],
+      "reason": "Prevent accidental cleanup. Use targeted cleanup commands instead."
+    },
+    {
+      "name": "block-git-reset-hard",
+      "command": "git",
+      "subcommand": "reset",
+      "block_args": ["--hard"],
+      "reason": "Prevent losing work. Use 'git reset' without --hard or create a backup branch first."
+    },
+    {
+      "name": "block-git-push-force",
+      "command": "git",
+      "subcommand": "push",
+      "block_args": ["--force", "-f"],
+      "reason": "Prevent overwriting history. Use 'git push' without force flags."
+    }
+  ]
+}
